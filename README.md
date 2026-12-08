@@ -9,7 +9,7 @@
 
 A containerized PHP CRUD application with a hardened Apache image. In production it runs on **Render** against a hosted **MySQL 8.0** database on **FreeDB.tech**, connected over SSL.
 
-**🔗 Live:** <https://php-crud-docker-aitw.onrender.com/>
+**🔗 Live:** [https://php-crud-docker-aitw.onrender.com/](https://php-crud-docker-aitw.onrender.com/)
 
 > [!NOTE]
 > The live demo runs on Render's free tier. The first request after a period of inactivity can take 30–60 seconds while the container wakes up.
@@ -20,7 +20,7 @@ A containerized PHP CRUD application with a hardened Apache image. In production
 
 - [Project Overview](#-project-overview)
 - [Tech Stack](#️-tech-stack)
-- [Architecture & Security](#-architecture--security)
+- [Architecture &amp; Security](#-architecture--security)
 - [Project Structure](#-project-structure)
 - [Local Development Setup](#-local-development-setup)
 - [Environment Variables](#️-environment-variables)
@@ -51,13 +51,13 @@ This is a user management app (Create, Read, Update, Delete) written in plain PH
 
 ## 🛠️ Tech Stack
 
-| Layer          | Technology                                             |
-| -------------- | ------------------------------------------------------ |
-| Web server     | Apache 2.4 (from the `php:8.2-apache` base image)      |
-| Backend        | PHP 8.2 with the `mysqli` extension                    |
+| Layer          | Technology                                                 |
+| -------------- | ---------------------------------------------------------- |
+| Web server     | Apache 2.4 (from the `php:8.2-apache` base image)        |
+| Backend        | PHP 8.2 with the `mysqli` extension                      |
 | Database       | MySQL 8.0 (FreeDB.tech in production, a container locally) |
-| Infrastructure | Docker and Docker Compose                              |
-| Hosting        | Render (free tier, Docker runtime)                     |
+| Infrastructure | Docker and Docker Compose                                  |
+| Hosting        | Render (free tier, Docker runtime)                         |
 
 ---
 
@@ -113,13 +113,13 @@ This gives clean URLs and a single entry point. Static files in `assets/` are st
 
 ### 3. Apache and PHP hardening
 
-| Setting                  | Effect                                                         |
-| ------------------------ | -------------------------------------------------------------- |
-| `ServerTokens Prod`      | The `Server` header shows only `Apache`, with no version or OS |
-| `ServerSignature Off`    | Error pages carry no server version footer                     |
-| `expose_php = Off`       | Removes the `X-Powered-By: PHP/x.y.z` header                   |
-| `Options -Indexes`       | Directory listings are disabled                                |
-| `display_errors = 0`     | PHP errors are logged, not shown in the browser                |
+| Setting                 | Effect                                                             |
+| ----------------------- | ------------------------------------------------------------------ |
+| `ServerTokens Prod`   | The `Server` header shows only `Apache`, with no version or OS |
+| `ServerSignature Off` | Error pages carry no server version footer                         |
+| `expose_php = Off`    | Removes the `X-Powered-By: PHP/x.y.z` header                     |
+| `Options -Indexes`    | Directory listings are disabled                                    |
+| `display_errors = 0`  | PHP errors are logged, not shown in the browser                    |
 
 ### 4. Encrypted database connection (FreeDB SSL workaround)
 
@@ -227,7 +227,7 @@ DB_USE_SSL=true
 docker compose up -d --build
 ```
 
-Open **<http://localhost:8081>**.
+Open **[http://localhost:8081](http://localhost:8081)**.
 
 On first start, the local MySQL container runs `src/init.sql` to create the `users` table and seed it. Because `./src` is bind-mounted into the web container, PHP edits show up right away without a rebuild.
 
@@ -248,13 +248,13 @@ docker compose down -v                                      # Stop and wipe the 
 
 ## ⚙️ Environment Variables
 
-| Variable      | Description                              | Local default  |
-| ------------- | ---------------------------------------- | -------------- |
-| `DB_HOST`     | Database hostname                        | `db`           |
-| `DB_PORT`     | Database port                            | `3306`         |
-| `DB_USERNAME` | Database user                            | `root`         |
-| `DB_PASSWORD` | Database password                        | `rootpassword` |
-| `DB_DATABASE` | Database (schema) name                   | `crud_app`     |
+| Variable        | Description                                   | Local default    |
+| --------------- | --------------------------------------------- | ---------------- |
+| `DB_HOST`     | Database hostname                             | `db`           |
+| `DB_PORT`     | Database port                                 | `3306`         |
+| `DB_USERNAME` | Database user                                 | `root`         |
+| `DB_PASSWORD` | Database password                             | `rootpassword` |
+| `DB_DATABASE` | Database (schema) name                        | `crud_app`     |
 | `DB_USE_SSL`  | `true` to connect over TLS using `ca.pem` | `false`        |
 
 Docker Compose reads these from `.env` and passes them to the container. PHP reads them with `getenv()`.
