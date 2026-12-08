@@ -9,6 +9,16 @@ require __DIR__ . '/validation.php';
 require __DIR__ . '/pagination.php';
 require __DIR__ . '/controller.php';
 
+$envPath = __DIR__ . '/../../.env';
+if (is_file($envPath)) {
+    foreach (parse_ini_file($envPath, false, INI_SCANNER_RAW) ?: [] as $key => $value) {
+        if (getenv($key) === false) {
+            putenv("$key=$value");
+            $_ENV[$key] = $value;
+        }
+    }
+}
+
 // Never leak internals to the browser; log instead.
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');

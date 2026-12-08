@@ -8,10 +8,12 @@ services:
     depends_on:
       - db
     environment:
-      DB_HOST: db
-      DB_USER: root
-      DB_PASS: rootpassword
-      DB_NAME: crud_app
+      DB_HOST: ${DB_HOST:-db}
+      DB_USERNAME: ${DB_USERNAME:-root}
+      DB_PASSWORD: ${DB_PASSWORD:-rootpassword}
+      DB_DATABASE: ${DB_DATABASE:-crud_app}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_USE_SSL: ${DB_USE_SSL:-false}
 
   db:
     image: mysql:8.0
